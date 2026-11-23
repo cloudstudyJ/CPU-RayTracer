@@ -3,22 +3,39 @@
 An offline renderer written in C++, implementing Monte Carlo path tracing.
 
 ## **Result**
-#### **Render Configuration**
+Test CPU: AMD Ryzen 7 7800X3D (8 cores, 16 threads)
+
+#### **Thread Scaling**
+- Resolution = 500x500
+- SPP = 200
+- Max Ray Depth = 6
+- Average of 4 runs
+
+<p>
+  <img src="result/graph/multi-threading.png"/>
+</p>
+
+| Threads | Avg. Render Time [s] | Speedup | Efficiency |
+|:-:|:-:|:-:|:-:|
+| 1  | 89.48 | 1.00×  | 100% |
+| 2  | 46.66 | 1.92×  | 96%  |
+| 4  | 24.16 | 3.70×  | 93%  |
+| 8  | 13.13 | 6.82×  | 85%  |
+| 16 | 8.64  | 10.36× | 65%  |
+
+#### **Metallic-Roughness Comparison**
 - Resolution = 1000x1000
 - SPP = 4000
 - Max Ray Depth = 6
 
-#### **GGX Roughness Comparison**
 <p>
+  <img src="result/metallic.png"/>
   <img src="result/roughness.png"/>
 </p>
-Average Render Time: 1032.004 [s] (17m 12s)
 
-#### **Metallic-Roughness Comparison**
-<p>
-  <img src="result/metallic-roughness.png"/>
-</p>
-Average Render Time: 1171.493 [s] (19m 31s)
+**Render Time**
+- Average: 11m 18s (678.206 [s])
+- Total: 1h 30m 26s (5425.647 [s])
 
 ## **Features**
 ### **Rendering**
